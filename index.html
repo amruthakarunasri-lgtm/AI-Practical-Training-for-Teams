@@ -81,7 +81,7 @@
         background-color: var(--bg-black);
         color: var(--text-zinc-100);
         scroll-behavior: smooth;
-        overflow-x: hidden;
+        overflow-x: clip;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         -webkit-text-size-adjust: 100%;
@@ -98,6 +98,11 @@
         background-color: var(--bg-black);
         color: var(--text-zinc-100);
         line-height: 1.5;
+        overflow-x: clip;
+      }
+
+      main,
+      footer {
         overflow-x: hidden;
       }
 
@@ -165,9 +170,11 @@
 
       /* Header */
       .site-header {
+        position: -webkit-sticky;
         position: sticky;
         top: 0;
-        z-index: 30;
+        z-index: 50;
+        width: 100%;
         border-bottom: 1px solid var(--border-zinc);
         background-color: rgba(0, 0, 0, 0.96);
       }
