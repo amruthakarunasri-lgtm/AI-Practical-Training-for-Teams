@@ -1,11 +1,15 @@
-<div align="center">
+# People Connect — Practical AI Training for Teams
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A zero-build, standalone static website—no `npm`, Node.js, or build tools required.
 
-  <h1>Built with AI Studio</h2>
+## Quick Launch Options
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+### 1. Open Directly in Your Browser
+Download or clone this repository and double-click `index.html` to open it in Chrome, Edge, Firefox, or Safari.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+### 2. Launch on GitHub Pages (No Build Step)
+1. Push this repository to GitHub.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **Deploy from a branch**.
+4. Choose your branch (e.g. `main`) and folder **`/ (root)`**, then click **Save**.
+5. Your site will be live at `https://<your-username>.github.io/<repo-name>/`.

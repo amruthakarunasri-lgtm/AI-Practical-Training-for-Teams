@@ -1,0 +1,8 @@
+{
+  "name": "Black_Plain_ AI Training for Teams",
+  "description": "Simple yet effective showcase of practical AI training and departmental workflow enablement by People Connect.\nMake it in black background with visible and colorful fonts (easily readable), keep the content as it is",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

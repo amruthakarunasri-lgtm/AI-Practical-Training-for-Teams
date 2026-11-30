@@ -1,0 +1,2949 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>People Connect — Practical AI Training for Teams</title>
+    <meta
+      name="description"
+      content="Give your people practical experience applying AI to everyday workflows—from finance and operations to sales and HR."
+    />
+    <meta
+      property="og:title"
+      content="People Connect — Practical AI Training for Teams"
+    />
+    <meta
+      property="og:description"
+      content="Give your people practical experience applying AI to everyday workflows—from finance and operations to sales and HR."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <style>
+      :root {
+        --font-display: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+        --bg-black: #000000;
+        --bg-section: #050608;
+        --bg-card: #0a0c10;
+        --bg-card-active: #0e131b;
+        --bg-featured: #071512;
+        --bg-stage: #030407;
+
+        --border-zinc: #27272a;
+        --border-zinc-700: #3f3f46;
+
+        --text-white: #ffffff;
+        --text-zinc-100: #f4f4f5;
+        --text-zinc-200: #e4e4e7;
+        --text-zinc-300: #d4d4d8;
+        --text-zinc-400: #a1a1aa;
+
+        --cyan-300: #67e8f9;
+        --cyan-400: #22d3ee;
+        --emerald-300: #6ee7b7;
+        --emerald-400: #34d399;
+        --emerald-500-70: rgba(16, 185, 129, 0.7);
+        --amber-300: #fcd34d;
+        --sky-200: #bae6fd;
+        --sky-300: #7dd3fc;
+        --sky-400: #38bdf8;
+        --rose-400: #fb7185;
+        --violet-300: #c4b5fd;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-family: var(--font-sans);
+        background-color: var(--bg-black);
+        color: var(--text-zinc-100);
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg-black);
+        color: var(--text-zinc-100);
+        line-height: 1.5;
+      }
+
+      ::selection {
+        background-color: rgba(34, 211, 238, 0.3);
+        color: #cffafe;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-display);
+        margin: 0;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--cyan-400);
+        outline-offset: 2px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1240px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        border-bottom: 1px solid var(--border-zinc);
+        background-color: rgba(0, 0, 0, 0.95);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+      }
+
+      .brand-link {
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: var(--text-white);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .brand-accent {
+        color: var(--cyan-400);
+      }
+
+      .primary-nav {
+        display: none;
+        align-items: center;
+        gap: 1.75rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-zinc-300);
+      }
+
+      .primary-nav a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms ease;
+      }
+
+      .nav-challenges:hover {
+        color: var(--amber-300);
+      }
+      .nav-functions:hover {
+        color: var(--cyan-300);
+      }
+      .nav-training:hover {
+        color: var(--emerald-300);
+      }
+      .nav-faq:hover {
+        color: var(--violet-300);
+      }
+
+      .btn-emerald {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        border-radius: 0.5rem;
+        background-color: var(--emerald-400);
+        color: #000000;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms ease;
+      }
+
+      .btn-emerald:hover {
+        background-color: var(--emerald-300);
+      }
+
+      .btn-sm {
+        padding: 0.5rem 1rem;
+        font-size: 0.75rem;
+      }
+
+      .btn-md {
+        padding: 0.625rem 1rem;
+        font-size: 0.875rem;
+        gap: 0.5rem;
+      }
+
+      .btn-outline-sky {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border-zinc-700);
+        background-color: #09090b;
+        padding: 0.625rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--sky-300);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: border-color 150ms ease, color 150ms ease;
+      }
+
+      .btn-outline-sky:hover {
+        border-color: var(--sky-400);
+        color: var(--sky-200);
+      }
+
+      /* Hero */
+      .hero-section {
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        align-items: center;
+      }
+
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.025em;
+        color: var(--cyan-300);
+      }
+
+      .hero-title {
+        margin-top: 0.5rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: var(--text-white);
+        line-height: 1.08;
+        font-size: clamp(2.25rem, 3.8vw, 3.35rem);
+        text-wrap: balance;
+      }
+
+      .hero-title-accent {
+        color: var(--emerald-400);
+      }
+
+      .hero-lead {
+        margin-top: 0.625rem;
+        max-width: 32rem;
+        font-size: 0.875rem;
+        line-height: 1.625;
+        color: var(--text-zinc-300);
+      }
+
+      .hero-actions {
+        margin-top: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .metrics-strip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        border-top: 1px solid var(--border-zinc);
+        padding-top: 1rem;
+      }
+
+      .metric-value {
+        font-family: var(--font-mono);
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .metric-label {
+        margin-top: 0.125rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-zinc-400);
+      }
+
+      /* 3D Stage & Inspector */
+      .stage-column {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .stage-viewport {
+        position: relative;
+        width: 100%;
+        height: 340px;
+        background-color: var(--bg-stage);
+        overflow: hidden;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-zinc);
+      }
+
+      .stage-canvas-mount {
+        width: 100%;
+        height: 100%;
+      }
+
+      .stage-fallback {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        padding: 1.5rem;
+        text-align: center;
+        background-color: var(--bg-stage);
+      }
+
+      .stage-top-bar {
+        pointer-events: none;
+        position: absolute;
+        top: 0.875rem;
+        left: 0.875rem;
+        right: 0.875rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .stage-hint-pill {
+        background-color: rgba(9, 9, 11, 0.95);
+        border: 1px solid var(--border-zinc);
+        padding: 0.375rem 0.75rem;
+        border-radius: 0.375rem;
+        font-size: 0.75rem;
+        color: var(--text-zinc-300);
+      }
+
+      .stage-toggle-btn {
+        pointer-events: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        background-color: rgba(9, 9, 11, 0.95);
+        border: 1px solid var(--border-zinc);
+        padding: 0.375rem 0.75rem;
+        border-radius: 0.375rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--cyan-300);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms ease;
+      }
+
+      .stage-toggle-btn:hover {
+        background-color: #18181b;
+      }
+
+      .stage-dock-wrap {
+        position: absolute;
+        bottom: 0.875rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(0);
+        width: calc(100% - 1.75rem);
+        max-width: 740px;
+        opacity: 1;
+        pointer-events: auto;
+        transition: transform 200ms ease, opacity 200ms ease;
+      }
+
+      .stage-dock-wrap.is-collapsed {
+        transform: translateX(-50%) translateY(1.5rem);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .stage-dock {
+        background-color: rgba(9, 9, 11, 0.95);
+        border: 1px solid var(--border-zinc);
+        border-radius: 0.5rem;
+        padding: 0.375rem;
+      }
+
+      .stage-dock-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.375rem;
+      }
+
+      .stage-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .stage-tab {
+        padding: 0.375rem 0.625rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border-radius: 0.25rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .stage-tab-all {
+        color: var(--text-zinc-300);
+      }
+
+      .stage-tab-all:hover {
+        background-color: #27272a;
+        color: var(--text-white);
+      }
+
+      .stage-tab-all.is-selected {
+        background-color: var(--cyan-400);
+        color: #000000;
+      }
+
+      .stage-tab-dept:hover:not(.is-selected) {
+        background-color: #18181b;
+      }
+
+      .stage-reset-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.375rem 0.625rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-zinc-300);
+        border-radius: 0.25rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .stage-reset-btn:hover {
+        color: var(--amber-300);
+        background-color: #18181b;
+      }
+
+      .inspector-card {
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-zinc);
+        background-color: var(--bg-card);
+        padding: 0.875rem;
+      }
+
+      .inspector-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .inspector-copy {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .inspector-title {
+        font-size: 0.875rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+      }
+
+      .inspector-line {
+        font-size: 0.875rem;
+        line-height: 1.625;
+      }
+
+      .inspector-empty {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      /* Sections */
+      .section-alt {
+        border-top: 1px solid var(--border-zinc);
+        background-color: var(--bg-section);
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+      }
+
+      .section-dark {
+        border-top: 1px solid var(--border-zinc);
+        background-color: var(--bg-black);
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+      }
+
+      .section-header-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .section-heading {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: var(--text-white);
+        text-wrap: balance;
+      }
+
+      .challenges-grid {
+        margin-top: 0.875rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.875rem;
+      }
+
+      .challenge-card {
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-zinc);
+        background-color: var(--bg-card);
+        padding: 1rem;
+      }
+
+      .challenge-head {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+      }
+
+      .challenge-index {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+      }
+
+      .challenge-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-white);
+      }
+
+      .challenge-detail {
+        margin-top: 0.375rem;
+        font-size: 0.75rem;
+        line-height: 1.625;
+        color: var(--text-zinc-300);
+      }
+
+      /* Functions Grid */
+      .functions-grid {
+        margin-top: 1rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.875rem;
+      }
+
+      .dept-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-zinc);
+        background-color: var(--bg-card);
+        padding: 1rem;
+        transition: border-color 150ms ease, background-color 150ms ease;
+      }
+
+      .dept-card:hover {
+        border-color: var(--border-zinc-700);
+      }
+
+      .dept-card.is-selected {
+        border-color: var(--cyan-400);
+        background-color: var(--bg-card-active);
+      }
+
+      .dept-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .dept-card-id {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        min-width: 0;
+      }
+
+      .dept-icon-box {
+        display: flex;
+        width: 2rem;
+        height: 2rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border-zinc);
+        background-color: #000000;
+        flex-shrink: 0;
+      }
+
+      .dept-name {
+        font-size: 1rem;
+        font-weight: 700;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .show-3d-btn {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--cyan-300);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms ease;
+      }
+
+      .show-3d-btn:hover {
+        color: #a5f3fc;
+      }
+
+      .dept-body {
+        margin-top: 0.625rem;
+      }
+
+      .dept-problems {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+        font-size: 0.75rem;
+        line-height: 1.375;
+      }
+
+      .dept-tasks {
+        margin-top: 0.625rem;
+        border-top: 1px solid var(--border-zinc);
+        padding-top: 0.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        font-size: 0.75rem;
+        color: var(--text-zinc-300);
+      }
+
+      .task-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.375rem;
+      }
+
+      .task-dash {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .dept-footer {
+        margin-top: 0.75rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--border-zinc);
+      }
+
+      .dept-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--emerald-400);
+        white-space: nowrap;
+        transition: color 150ms ease;
+      }
+
+      .dept-cta:hover {
+        color: var(--emerald-300);
+      }
+
+      /* Training Programs */
+      .programs-grid {
+        margin-top: 1rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.875rem;
+      }
+
+      .program-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-zinc);
+        background-color: var(--bg-card);
+        padding: 1rem;
+      }
+
+      .program-card.is-featured {
+        border-color: var(--emerald-500-70);
+        background-color: var(--bg-featured);
+      }
+
+      .program-audience {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--amber-300);
+      }
+
+      .program-title {
+        margin-top: 0.25rem;
+        font-size: 1.125rem;
+        font-weight: 700;
+      }
+
+      .program-points {
+        margin-top: 0.625rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+        font-size: 0.75rem;
+        color: var(--text-zinc-200);
+      }
+
+      .program-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .program-cta-wrap {
+        margin-top: 1rem;
+      }
+
+      .program-cta-featured {
+        display: inline-flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        border-radius: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background-color: var(--emerald-400);
+        color: #000000;
+        white-space: nowrap;
+        transition: background-color 150ms ease;
+      }
+
+      .program-cta-featured:hover {
+        background-color: var(--emerald-300);
+      }
+
+      .program-cta-outline {
+        display: inline-flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        border-radius: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        border: 1px solid var(--border-zinc-700);
+        background-color: #09090b;
+        color: var(--sky-300);
+        white-space: nowrap;
+        transition: border-color 150ms ease, color 150ms ease;
+      }
+
+      .program-cta-outline:hover {
+        border-color: var(--sky-400);
+        color: var(--sky-200);
+      }
+
+      /* FAQ */
+      .faq-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        align-items: start;
+      }
+
+      .faq-list {
+        margin-top: 0.625rem;
+        border-top: 1px solid var(--border-zinc);
+        border-bottom: 1px solid var(--border-zinc);
+      }
+
+      .faq-item + .faq-item {
+        border-top: 1px solid var(--border-zinc);
+      }
+
+      .faq-item {
+        padding-top: 0.625rem;
+        padding-bottom: 0.625rem;
+      }
+
+      .faq-btn {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        text-align: left;
+      }
+
+      .faq-q {
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-white);
+        transition: color 150ms ease;
+      }
+
+      .faq-item.is-open .faq-q {
+        color: var(--cyan-300);
+      }
+
+      .faq-chevron {
+        width: 1rem;
+        height: 1rem;
+        flex-shrink: 0;
+        color: var(--text-zinc-400);
+        transition: transform 200ms ease, color 150ms ease;
+      }
+
+      .faq-item.is-open .faq-chevron {
+        transform: rotate(180deg);
+        color: var(--cyan-300);
+      }
+
+      .faq-a {
+        margin-top: 0.375rem;
+        font-size: 0.75rem;
+        line-height: 1.625;
+        color: var(--text-zinc-300);
+      }
+
+      .faq-contact-card {
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-zinc);
+        background-color: var(--bg-card);
+        padding: 1rem;
+      }
+
+      .faq-contact-actions {
+        margin-top: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .btn-email {
+        display: inline-flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border-zinc-700);
+        background-color: #09090b;
+        padding: 0.5rem 1rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--sky-300);
+        white-space: nowrap;
+        transition: border-color 150ms ease, color 150ms ease;
+      }
+
+      .btn-email:hover {
+        border-color: var(--sky-400);
+        color: var(--sky-200);
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border-zinc);
+        background-color: var(--bg-black);
+        padding-top: 0.875rem;
+        padding-bottom: 0.875rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--text-zinc-400);
+      }
+
+      /* Color helpers */
+      .text-white { color: var(--text-white); }
+      .text-zinc-100 { color: var(--text-zinc-100); }
+      .text-zinc-200 { color: var(--text-zinc-200); }
+      .text-zinc-300 { color: var(--text-zinc-300); }
+      .text-zinc-400 { color: var(--text-zinc-400); }
+      .text-cyan-300 { color: var(--cyan-300); }
+      .text-cyan-400 { color: var(--cyan-400); }
+      .text-cyan-soft { color: rgba(103, 232, 249, 0.9); }
+      .text-emerald-300 { color: var(--emerald-300); }
+      .text-emerald-400 { color: var(--emerald-400); }
+      .text-amber-300 { color: var(--amber-300); }
+      .text-sky-300 { color: var(--sky-300); }
+      .text-rose-400 { color: var(--rose-400); }
+      .text-violet-300 { color: var(--violet-300); }
+      .font-semibold { font-weight: 600; }
+
+      .icon-sm { width: 0.875rem; height: 0.875rem; }
+      .icon-md { width: 1rem; height: 1rem; }
+
+      /* Responsive Breakpoints */
+      @media (min-width: 640px) {
+        .hero-lead {
+          font-size: 1rem;
+        }
+        .inspector-content,
+        .inspector-empty {
+          flex-direction: row;
+          align-items: flex-start;
+        }
+        .inspector-empty {
+          align-items: center;
+        }
+        .section-header-row {
+          flex-direction: row;
+          align-items: baseline;
+        }
+        .section-header-row.items-center-sm {
+          align-items: center;
+        }
+        .section-heading {
+          font-size: 1.5rem;
+        }
+        .challenge-detail,
+        .dept-problems,
+        .program-points,
+        .program-cta-featured,
+        .program-cta-outline,
+        .faq-a,
+        .btn-email {
+          font-size: 0.875rem;
+        }
+        .faq-q {
+          font-size: 1rem;
+        }
+        .footer-inner {
+          flex-direction: row;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .primary-nav {
+          display: flex;
+        }
+        .challenges-grid,
+        .programs-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .functions-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .dept-card-hr {
+          grid-column: span 2 / span 2;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .hero-section,
+        .section-alt,
+        .section-dark {
+          padding-top: 1.5rem;
+          padding-bottom: 1.5rem;
+        }
+        .hero-grid {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+        }
+        .hero-left {
+          grid-column: span 5 / span 5;
+        }
+        .stage-column {
+          grid-column: span 7 / span 7;
+        }
+        .stage-viewport {
+          height: 410px;
+        }
+        .functions-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .dept-card-prod {
+          grid-column: span 2 / span 2;
+        }
+        .dept-card-hr {
+          grid-column: span 1 / span 1;
+        }
+        .dept-body-split {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1rem;
+          align-items: start;
+        }
+        .dept-body-split .dept-tasks {
+          margin-top: 0;
+          border-top: 0;
+          border-left: 1px solid var(--border-zinc);
+          padding-top: 0;
+          padding-left: 1rem;
+        }
+        .faq-grid {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+        }
+        .faq-col-main {
+          grid-column: span 8 / span 8;
+        }
+        .faq-col-side {
+          grid-column: span 4 / span 4;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-link">
+          People <span class="brand-accent">Connect</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="primary-nav">
+          <a href="#challenges" class="nav-challenges">Challenges</a>
+          <a href="#functions" class="nav-functions">Functions</a>
+          <a href="#programs" class="nav-training">Training</a>
+          <a href="#faq" class="nav-faq">FAQ</a>
+        </nav>
+
+        <a
+          id="header-demo-link"
+          href="https://web.whatsapp.com/send?phone=919347620856&text=Hi%20People%20Connect%2C%20I%27d%20like%20to%20book%20a%20practical%20AI%20training%20demo%20for%20our%20team."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-emerald btn-sm"
+        >
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          <span>Book a Demo</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero + Interactive 3D Department Map -->
+      <section class="container hero-section">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div>
+              <p class="hero-eyebrow">
+                Practical AI training for companies · On-site &amp; live online
+              </p>
+
+              <h1 class="hero-title">
+                Make AI work
+                <span class="hero-title-accent">for every team</span>
+              </h1>
+
+              <p class="hero-lead">
+                Most companies do not lack AI tools—their teams just lose hours
+                each week to manual handovers, scattered files, and repetitive
+                drafting. We train your staff to solve real daily work safely.
+              </p>
+
+              <div class="hero-actions">
+                <a
+                  href="https://web.whatsapp.com/send?phone=919347620856&text=Hi%20People%20Connect%2C%20I%27d%20like%20to%20book%20a%20practical%20AI%20training%20demo%20for%20our%20team."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-emerald btn-md"
+                >
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                  <span>Book a Demo on WhatsApp</span>
+                </a>
+
+                <a href="#functions" class="btn-outline-sky">
+                  <span>See Function Bottlenecks</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="metrics-strip">
+              <div>
+                <div class="metric-value text-cyan-300">1,000+</div>
+                <div class="metric-label">Employees trained</div>
+              </div>
+              <div>
+                <div class="metric-value text-emerald-300">4.9/5</div>
+                <div class="metric-label">Client rating</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="stage-3d" class="stage-column">
+            <div class="stage-viewport">
+              <div
+                id="three-mount"
+                class="stage-canvas-mount"
+                aria-label="Interactive 3D map of seven business functions"
+              ></div>
+
+              <div id="stage-fallback" class="stage-fallback" hidden>
+                <p style="font-size: 1rem; font-weight: 600; color: var(--cyan-300);">
+                  Function Workflow Explorer
+                </p>
+                <p style="margin-top: 0.5rem; max-width: 28rem; font-size: 0.875rem; color: var(--text-zinc-300);">
+                  Choose any function below to see the bottlenecks teams face
+                  and how practical AI training fixes them.
+                </p>
+              </div>
+
+              <div class="stage-top-bar">
+                <div id="stage-hover-pill" class="stage-hint-pill">
+                  Click any 3D station or drag to rotate
+                </div>
+
+                <button
+                  id="toggle-bar-btn"
+                  type="button"
+                  class="stage-toggle-btn"
+                  aria-expanded="true"
+                >
+                  <svg id="toggle-bar-icon-hide" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>
+                  <svg id="toggle-bar-icon-show" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span id="toggle-bar-label">Hide Bar</span>
+                </button>
+              </div>
+
+              <div id="stage-dock-wrap" class="stage-dock-wrap">
+                <div class="stage-dock">
+                  <div class="stage-dock-inner">
+                    <div
+                      id="stage-tabs"
+                      class="stage-tabs"
+                      role="tablist"
+                      aria-label="Select 3D function station"
+                    ></div>
+
+                    <button
+                      id="reset-camera-btn"
+                      type="button"
+                      class="stage-reset-btn"
+                      title="Reset 3D view"
+                    >
+                      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                      <span>Reset</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="inspector-card" class="inspector-card"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Practical Challenges -->
+      <section id="challenges" class="section-alt">
+        <div class="container">
+          <div class="section-header-row">
+            <h2 class="section-heading">
+              Why most teams stall
+              <span class="text-amber-300">when trying AI on their own</span>
+            </h2>
+            <p style="font-size: 0.875rem; color: var(--text-zinc-400);">
+              Three roadblocks before structured training
+            </p>
+          </div>
+
+          <div class="challenges-grid">
+            <div class="challenge-card">
+              <div class="challenge-head">
+                <span class="challenge-index text-amber-300">01.</span>
+                <h3 class="challenge-title">
+                  Staff use AI ad-hoc with inconsistent results
+                </h3>
+              </div>
+              <p class="challenge-detail">
+                People try random prompts on their own, get generic output, and
+                quietly go back to slow manual work.
+              </p>
+            </div>
+
+            <div class="challenge-card">
+              <div class="challenge-head">
+                <span class="challenge-index text-rose-400">02.</span>
+                <h3 class="challenge-title">
+                  Confidential company data gets pasted into public tools
+                </h3>
+              </div>
+              <p class="challenge-detail">
+                Without clear team rules, client numbers, invoices, and
+                contracts end up in unapproved chat windows.
+              </p>
+            </div>
+
+            <div class="challenge-card">
+              <div class="challenge-head">
+                <span class="challenge-index text-cyan-300">03.</span>
+                <h3 class="challenge-title">
+                  Hours disappear into repetitive drafting and follow-ups
+                </h3>
+              </div>
+              <p class="challenge-detail">
+                Skilled staff spend half their day summarizing logs, comparing
+                quotes, and rewriting routine emails.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Function Bottlenecks & Practical Fixes -->
+      <section id="functions" class="section-dark">
+        <div class="container">
+          <div class="section-header-row items-center-sm">
+            <div>
+              <h2 class="section-heading">
+                Practical fixes across
+                <span class="text-cyan-300">seven functions</span>
+              </h2>
+              <p style="margin-top: 0.125rem; font-size: 0.875rem; color: var(--text-zinc-300);">
+                Real daily problems—and the hands-on workflows your teams
+                practice in training.
+              </p>
+            </div>
+
+            <a
+              href="https://web.whatsapp.com/send?phone=919347620856&text=Hi%20People%20Connect%2C%20I%27d%20like%20to%20book%20a%20practical%20AI%20training%20demo%20for%20our%20team."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-emerald btn-sm"
+              style="padding: 0.5rem 0.875rem; align-self: flex-start;"
+            >
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+              <span>Book a Demo</span>
+            </a>
+          </div>
+
+          <div id="functions-grid" class="functions-grid"></div>
+        </div>
+      </section>
+
+      <!-- Section 3: Training Steps -->
+      <section id="programs" class="section-alt">
+        <div class="container">
+          <div class="section-header-row">
+            <h2 class="section-heading">
+              Simple
+              <span class="text-emerald-400">steps to team adoption</span>
+            </h2>
+            <p style="font-size: 0.875rem; color: var(--text-zinc-300);">
+              On-site or live online—around your business, roles, and
+              functions.
+            </p>
+          </div>
+
+          <div id="programs-grid" class="programs-grid"></div>
+        </div>
+      </section>
+
+      <!-- Section 4: FAQ & Direct WhatsApp Demo -->
+      <section id="faq" class="section-dark">
+        <div class="container faq-grid">
+          <div class="faq-col-main">
+            <h2 class="section-heading text-violet-300" style="font-size: 1.25rem; color: var(--violet-300);">
+              Common questions
+            </h2>
+            <div id="faq-list" class="faq-list"></div>
+          </div>
+
+          <div class="faq-col-side faq-contact-card">
+            <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--amber-300);">
+              Skip the forms—book on WhatsApp
+            </h3>
+
+            <div class="faq-contact-actions">
+              <a
+                href="https://web.whatsapp.com/send?phone=919347620856&text=Hi%20People%20Connect%2C%20I%27d%20like%20to%20book%20a%20practical%20AI%20training%20demo%20for%20our%20team."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-emerald btn-md"
+                style="width: 100%; padding-top: 0.5rem; padding-bottom: 0.5rem;"
+              >
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                <span>Book a Demo on WhatsApp</span>
+              </a>
+
+              <a href="mailto:peopleconnect2004@gmail.com" class="btn-email">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>peopleconnect2004@gmail.com</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          © 2023 People Connect · Kochi · Bengaluru · Hyderabad · Chennai ·
+          Dubai
+        </div>
+        <div class="text-cyan-soft">
+          Practical AI training for business teams
+        </div>
+      </div>
+    </footer>
+
+    <script type="module">
+      const WA_PHONE = '919347620856';
+      const buildWhatsAppUrl = (text) =>
+        `https://web.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(text)}`;
+
+      const WHATSAPP_DEMO_URL = buildWhatsAppUrl(
+        "Hi People Connect, I'd like to book a practical AI training demo for our team."
+      );
+
+      const DEPARTMENT_ICONS = {
+        prod: '<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg>',
+        supply: '<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>',
+        fin: '<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>',
+        sales: '<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>',
+        proc: '<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>',
+        mkt: '<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+        hr: '<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      };
+
+      const ARROW_UP_RIGHT_ICON =
+        '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
+      const MSG_ICON =
+        '<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
+      const CHEVRON_ICON =
+        '<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+      const DEPARTMENTS = [
+        {
+          id: 'prod',
+          name: 'Production & Operations',
+          shortLabel: 'Operations',
+          painPoint:
+            'Shift handover details get lost in messy chat logs, and technicians waste time hunting through old maintenance records.',
+          practicalFix:
+            'Turn rough shift notes into clean handover summaries and pull past troubleshooting steps in seconds for supervisor review.',
+          dailyTasks: [
+            'Clean shift-handover summaries',
+            'Structured quality inspection notes',
+            'Fast maintenance manual & fault lookup',
+          ],
+          accentHex: '#FBBF24',
+          accentColorNum: 0xfbbf24,
+          whatsappUrl: buildWhatsAppUrl(
+            "Hi People Connect, I'd like to book a demo for Production & Operations AI workflows."
+          ),
+        },
+        {
+          id: 'supply',
+          name: 'Supply Chain & Logistics',
+          shortLabel: 'Supply Chain',
+          painPoint:
+            'Planners spend mornings piecing together stock spreadsheets, supplier delays, and late-shipment emails manually.',
+          practicalFix:
+            'Summarize inventory alerts, lead-time changes, and ready-to-send customer delay updates before the morning review.',
+          dailyTasks: [
+            'Stock & lead-time exception summaries',
+            'Clear shipment delay updates for clients',
+            'Vendor status report digests',
+          ],
+          accentHex: '#38BDF8',
+          accentColorNum: 0x38bdf8,
+          whatsappUrl: buildWhatsAppUrl(
+            "Hi People Connect, I'd like to book a demo for Supply Chain & Logistics AI workflows."
+          ),
+        },
+        {
+          id: 'fin',
+          name: 'Finance & Accounts',
+          shortLabel: 'Finance',
+          painPoint:
+            'Accounts teams still re-type invoice line items by hand and spend days spotting mismatches across statements.',
+          practicalFix:
+            'Extract key invoice fields for quick human verification and highlight reconciliation mismatches before month-end crunch.',
+          dailyTasks: [
+            'Invoice field extraction for review',
+            'Faster reconciliation mismatch checks',
+            'Plain-English cash-flow & variance notes',
+          ],
+          accentHex: '#34D399',
+          accentColorNum: 0x34d399,
+          whatsappUrl: buildWhatsAppUrl(
+            "Hi People Connect, I'd like to book a demo for Finance & Accounts AI workflows."
+          ),
+        },
+        {
+          id: 'sales',
+          name: 'Sales',
+          shortLabel: 'Sales',
+          painPoint:
+            'Hot enquiries wait hours—or days—because reps are stuck formatting quotes, recapping calls, and writing follow-ups.',
+          practicalFix:
+            'Draft accurate customer replies and proposal summaries from approved product sheets in minutes for the rep to approve.',
+          dailyTasks: [
+            'Fast quote & reply drafts from product specs',
+            'Clean call & meeting action recaps',
+            'Timely follow-up sequences',
+          ],
+          accentHex: '#FB923C',
+          accentColorNum: 0xfb923c,
+          whatsappUrl: buildWhatsAppUrl(
+            "Hi People Connect, I'd like to book a demo for Sales AI workflows."
+          ),
+        },
+        {
+          id: 'proc',
+          name: 'Procurement',
+          shortLabel: 'Procurement',
+          painPoint:
+            'Buyers waste hours opening multiple supplier PDFs just to compare unit rates, GST terms, and delivery timelines.',
+          practicalFix:
+            'Line up key terms from supplier quotes side by side so buyers can negotiate and approve purchases faster.',
+          dailyTasks: [
+            'Side-by-side vendor quote comparisons',
+            'Supplier history & risk summaries',
+            'Clean purchase request drafts',
+          ],
+          accentHex: '#60A5FA',
+          accentColorNum: 0x60a5fa,
+          whatsappUrl: buildWhatsAppUrl(
+            "Hi People Connect, I'd like to book a demo for Procurement AI workflows."
+          ),
+        },
+        {
+          id: 'mkt',
+          name: 'Marketing',
+          shortLabel: 'Marketing',
+          painPoint:
+            'Lean teams struggle to turn product specs and scattered customer reviews into consistent campaigns without sounding generic.',
+          practicalFix:
+            'Build repeatable brand-guided workflows to turn customer feedback and product briefs into ready-to-edit campaign drafts.',
+          dailyTasks: [
+            'Brand-aligned campaign & post drafts',
+            'Customer review & feedback themes',
+            'Channel-ready copy variations',
+          ],
+          accentHex: '#FB7185',
+          accentColorNum: 0xfb7185,
+          whatsappUrl: buildWhatsAppUrl(
+            "Hi People Connect, I'd like to book a demo for Marketing AI workflows."
+          ),
+        },
+        {
+          id: 'hr',
+          name: 'Human Resources',
+          shortLabel: 'HR',
+          painPoint:
+            'HR answers the same leave and policy questions every day while onboarding guides and JD updates sit in backlog.',
+          practicalFix:
+            'Draft accurate policy replies from approved HR handbooks and prepare role-specific onboarding checklists in minutes.',
+          dailyTasks: [
+            'Approved HR policy answer drafts',
+            'Role-specific onboarding packs',
+            'Interview & training coordination notes',
+          ],
+          accentHex: '#A78BFA',
+          accentColorNum: 0xa78bfa,
+          whatsappUrl: buildWhatsAppUrl(
+            "Hi People Connect, I'd like to book a demo for HR AI workflows."
+          ),
+        },
+      ];
+
+      const TRAINING_PROGRAMS = [
+        {
+          id: 'business',
+          title: '01. Understanding the Business',
+          audience: 'Step 1 · Discovery',
+          titleColor: 'var(--sky-300)',
+          points: [
+            'Map where your teams lose hours to manual work and slow handovers',
+            'Review real company documents, reports, and daily workflows',
+            'Set practical data-safety rules before anyone starts using AI',
+          ],
+          ctaLabel: 'Book Demo on WhatsApp',
+          whatsappUrl: WHATSAPP_DEMO_URL,
+        },
+        {
+          id: 'role',
+          title: '02. Role-Based Training',
+          audience: 'Step 2 · Hands-on practice',
+          featured: true,
+          titleColor: 'var(--emerald-300)',
+          points: [
+            'Practice on real spreadsheets, emails, and tasks specific to each role',
+            'Plain-English workflows—no coding or technical background needed',
+            'Ready-to-use prompt templates staff can apply immediately',
+          ],
+          ctaLabel: 'Book Team Demo on WhatsApp',
+          whatsappUrl: buildWhatsAppUrl(
+            "Hi People Connect, I'd like to book a Role-Based AI Training demo."
+          ),
+        },
+        {
+          id: 'department',
+          title: '03. Function-Wise Adoption',
+          audience: 'Step 3 · Team rollout',
+          titleColor: 'var(--violet-300)',
+          points: [
+            'Tailored adoption across Finance, Sales, Operations, HR, and Procurement',
+            'Clear approved-tool guidance for managers and IT teams',
+            'Delivered on-site at your office or live online across locations',
+          ],
+          ctaLabel: 'Discuss Rollout on WhatsApp',
+          whatsappUrl: buildWhatsAppUrl(
+            "Hi People Connect, I'd like to discuss Function-Wise AI Adoption on WhatsApp."
+          ),
+        },
+      ];
+
+      const FAQ_ITEMS = [
+        {
+          question: 'Will AI replace our employees or cut jobs?',
+          answer:
+            'No. Practical AI takes over repetitive drafting, sorting, and formatting so your people have more time for decisions, clients, and quality work.',
+        },
+        {
+          question: 'Does our team need coding or technical skills?',
+          answer:
+            'Not at all. Everything is taught in plain English using everyday business tools—emails, spreadsheets, documents, and reports.',
+        },
+        {
+          question: 'How do we keep confidential company data safe?',
+          answer:
+            'We set clear rules around your approved AI tools first and train staff on what data must never be pasted into public tools.',
+        },
+        {
+          question: 'How quickly will teams see results after training?',
+          answer:
+            'Right away. Staff practice on their own real daily tasks during the session and leave with ready-to-use workflows for the next morning.',
+        },
+      ];
+
+      let activeDepartment = 'fin';
+      let hoveredDepartment = null;
+      let openFaqIndex = 0;
+      let controlsCollapsed = false;
+      let focusDepartmentIn3D = null;
+      let resetCameraIn3D = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderInspector() {
+        const el = document.getElementById('inspector-card');
+        if (!el) return;
+        const dept = activeDepartment
+          ? DEPARTMENTS.find((d) => d.id === activeDepartment)
+          : null;
+
+        if (dept) {
+          el.innerHTML = `
+            <div class="inspector-content">
+              <div class="inspector-copy">
+                <div class="inspector-title">
+                  <span style="color: ${dept.accentHex}">${escapeHtml(dept.name)}</span>
+                </div>
+                <p class="inspector-line text-zinc-200">
+                  <strong class="text-amber-300 font-semibold">Problem: </strong>${escapeHtml(dept.painPoint)}
+                </p>
+                <p class="inspector-line text-zinc-100">
+                  <strong class="text-emerald-300 font-semibold">Practical fix: </strong>${escapeHtml(dept.practicalFix)}
+                </p>
+              </div>
+              <a
+                href="${dept.whatsappUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-emerald btn-md"
+                style="padding: 0.625rem 1rem; font-size: 0.75rem;"
+              >
+                <span>Book Demo</span>
+                ${ARROW_UP_RIGHT_ICON}
+              </a>
+            </div>
+          `;
+        } else {
+          el.innerHTML = `
+            <div class="inspector-empty">
+              <div>
+                <p style="font-size: 0.875rem; font-weight: 600; color: var(--cyan-300);">
+                  Click any station in the 3D view above
+                </p>
+                <p style="margin-top: 0.125rem; font-size: 0.75rem; color: var(--text-zinc-300);">
+                  Inspect the daily bottleneck and practical AI fix for each function.
+                </p>
+              </div>
+              <a
+                href="${WHATSAPP_DEMO_URL}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-emerald btn-sm"
+              >
+                <span>Book Demo on WhatsApp</span>
+                ${ARROW_UP_RIGHT_ICON}
+              </a>
+            </div>
+          `;
+        }
+      }
+
+      function renderStageTabs() {
+        const container = document.getElementById('stage-tabs');
+        if (!container) return;
+
+        let html = `
+          <button
+            type="button"
+            role="tab"
+            data-dept-tab="all"
+            aria-selected="${activeDepartment === null}"
+            class="stage-tab stage-tab-all ${activeDepartment === null ? 'is-selected' : ''}"
+          >All Teams</button>
+        `;
+
+        for (const dept of DEPARTMENTS) {
+          const selected = activeDepartment === dept.id;
+          const style = selected
+            ? `background-color: ${dept.accentHex}; color: #000000;`
+            : `color: ${dept.accentHex};`;
+          html += `
+            <button
+              type="button"
+              role="tab"
+              data-dept-tab="${dept.id}"
+              aria-selected="${selected}"
+              style="${style}"
+              class="stage-tab stage-tab-dept ${selected ? 'is-selected' : ''}"
+            >${escapeHtml(dept.shortLabel)}</button>
+          `;
+        }
+
+        container.innerHTML = html;
+      }
+
+      function renderHoverPill() {
+        const el = document.getElementById('stage-hover-pill');
+        if (!el) return;
+        const hovered = hoveredDepartment
+          ? DEPARTMENTS.find((d) => d.id === hoveredDepartment)
+          : null;
+
+        if (hovered) {
+          el.innerHTML = `
+            <span>
+              <strong style="font-weight: 600; color: ${hovered.accentHex};">${escapeHtml(hovered.name)}</strong>
+              · Click to see bottleneck &amp; fix
+            </span>
+          `;
+        } else {
+          el.textContent = 'Click any 3D station or drag to rotate';
+        }
+      }
+
+      function renderFunctionsGrid() {
+        const grid = document.getElementById('functions-grid');
+        if (!grid) return;
+
+        grid.innerHTML = DEPARTMENTS.map((dept, index) => {
+          const isSelected = activeDepartment === dept.id;
+          const spanClass =
+            index === 0 ? 'dept-card-prod' : index === 6 ? 'dept-card-hr' : '';
+          const splitClass = index === 0 ? 'dept-body-split' : '';
+          const tasksHtml = dept.dailyTasks
+            .map(
+              (task) => `
+                <li class="task-row">
+                  <span class="task-dash" style="color: ${dept.accentHex}" aria-hidden="true">—</span>
+                  <span>${escapeHtml(task)}</span>
+                </li>
+              `
+            )
+            .join('');
+
+          return `
+            <article class="dept-card ${spanClass} ${isSelected ? 'is-selected' : ''}">
+              <div>
+                <div class="dept-card-top">
+                  <div class="dept-card-id">
+                    <div class="dept-icon-box" style="color: ${dept.accentHex}">
+                      ${DEPARTMENT_ICONS[dept.id]}
+                    </div>
+                    <h3 class="dept-name" style="color: ${dept.accentHex}">
+                      ${escapeHtml(dept.name)}
+                    </h3>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-inspect-dept="${dept.id}"
+                    class="show-3d-btn"
+                  >Show in 3D</button>
+                </div>
+
+                <div class="dept-body ${splitClass}">
+                  <div class="dept-problems">
+                    <p class="text-zinc-300">
+                      <span class="font-semibold text-amber-300">Problem: </span>
+                      ${escapeHtml(dept.painPoint)}
+                    </p>
+                    <p class="text-zinc-100">
+                      <span class="font-semibold text-emerald-300">Fix: </span>
+                      ${escapeHtml(dept.practicalFix)}
+                    </p>
+                  </div>
+
+                  <ul class="dept-tasks">
+                    ${tasksHtml}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="dept-footer">
+                <a
+                  href="${dept.whatsappUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="dept-cta"
+                >
+                  <span>Book Demo for ${escapeHtml(dept.shortLabel)}</span>
+                  ${ARROW_UP_RIGHT_ICON}
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderPrograms() {
+        const grid = document.getElementById('programs-grid');
+        if (!grid) return;
+
+        grid.innerHTML = TRAINING_PROGRAMS.map((prog) => {
+          const pointsHtml = prog.points
+            .map(
+              (point) => `
+                <li class="program-point">
+                  <span class="task-dash text-cyan-400" aria-hidden="true">—</span>
+                  <span>${escapeHtml(point)}</span>
+                </li>
+              `
+            )
+            .join('');
+
+          return `
+            <div class="program-card ${prog.featured ? 'is-featured' : ''}">
+              <div>
+                <div class="program-audience">
+                  ${escapeHtml(prog.audience)}${prog.featured ? ' · Most popular' : ''}
+                </div>
+                <h3 class="program-title" style="color: ${prog.titleColor}">
+                  ${escapeHtml(prog.title)}
+                </h3>
+                <ul class="program-points">
+                  ${pointsHtml}
+                </ul>
+              </div>
+
+              <div class="program-cta-wrap">
+                <a
+                  href="${prog.whatsappUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="${prog.featured ? 'program-cta-featured' : 'program-cta-outline'}"
+                >
+                  ${MSG_ICON}
+                  <span>${escapeHtml(prog.ctaLabel)}</span>
+                </a>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderFaq() {
+        const list = document.getElementById('faq-list');
+        if (!list) return;
+
+        list.innerHTML = FAQ_ITEMS.map((item, idx) => {
+          const isOpen = openFaqIndex === idx;
+          return `
+            <div class="faq-item ${isOpen ? 'is-open' : ''}">
+              <button
+                type="button"
+                class="faq-btn"
+                data-faq-index="${idx}"
+                aria-expanded="${isOpen}"
+              >
+                <span class="faq-q">${escapeHtml(item.question)}</span>
+                ${CHEVRON_ICON}
+              </button>
+              ${isOpen ? `<p class="faq-a">${escapeHtml(item.answer)}</p>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function setActiveDepartment(id) {
+        activeDepartment = id;
+        renderInspector();
+        renderStageTabs();
+        renderFunctionsGrid();
+        if (focusDepartmentIn3D) {
+          focusDepartmentIn3D(id);
+        }
+      }
+
+      // Wire UI interactions
+      document.getElementById('stage-tabs')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-dept-tab]');
+        if (!btn) return;
+        const val = btn.getAttribute('data-dept-tab');
+        setActiveDepartment(val === 'all' ? null : val);
+      });
+
+      document
+        .getElementById('functions-grid')
+        ?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-inspect-dept]');
+          if (!btn) return;
+          const id = btn.getAttribute('data-inspect-dept');
+          setActiveDepartment(id);
+          const stageEl = document.getElementById('stage-3d');
+          if (stageEl) {
+            stageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+
+      document.getElementById('faq-list')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-faq-index]');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-faq-index'));
+        openFaqIndex = openFaqIndex === idx ? -1 : idx;
+        renderFaq();
+      });
+
+      document
+        .getElementById('toggle-bar-btn')
+        ?.addEventListener('click', () => {
+          controlsCollapsed = !controlsCollapsed;
+          const dockWrap = document.getElementById('stage-dock-wrap');
+          const hideIcon = document.getElementById('toggle-bar-icon-hide');
+          const showIcon = document.getElementById('toggle-bar-icon-show');
+          const label = document.getElementById('toggle-bar-label');
+          const btn = document.getElementById('toggle-bar-btn');
+
+          if (dockWrap) {
+            dockWrap.classList.toggle('is-collapsed', controlsCollapsed);
+          }
+          if (hideIcon) hideIcon.hidden = controlsCollapsed;
+          if (showIcon) showIcon.hidden = !controlsCollapsed;
+          if (label) {
+            label.textContent = controlsCollapsed ? 'Show Bar' : 'Hide Bar';
+          }
+          if (btn) {
+            btn.setAttribute('aria-expanded', String(!controlsCollapsed));
+          }
+        });
+
+      document
+        .getElementById('reset-camera-btn')
+        ?.addEventListener('click', () => {
+          if (resetCameraIn3D) {
+            resetCameraIn3D();
+          } else {
+            setActiveDepartment(null);
+          }
+        });
+
+      // Initial render
+      renderInspector();
+      renderStageTabs();
+      renderHoverPill();
+      renderFunctionsGrid();
+      renderPrograms();
+      renderFaq();
+
+      // 3D Scene Initialization (loads Three.js cleanly from CDN via importmap; zero npm required)
+      async function init3DScene() {
+        const container = document.getElementById('three-mount');
+        const fallbackEl = document.getElementById('stage-fallback');
+        if (!container) return;
+
+        const showFallback = () => {
+          container.hidden = true;
+          if (fallbackEl) fallbackEl.hidden = false;
+        };
+
+        let THREE, OrbitControls, RoomEnvironment;
+        try {
+          const threeSpec = 'three';
+          const orbitSpec = 'three/addons/controls/OrbitControls.js';
+          const roomSpec = 'three/addons/environments/RoomEnvironment.js';
+          const [threeMod, orbitMod, roomMod] = await Promise.all([
+            import(threeSpec),
+            import(orbitSpec),
+            import(roomSpec),
+          ]);
+          THREE = threeMod;
+          OrbitControls = orbitMod.OrbitControls;
+          RoomEnvironment = roomMod.RoomEnvironment;
+        } catch {
+          showFallback();
+          return;
+        }
+
+        const prefersReducedMotion =
+          typeof window !== 'undefined' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const isSoftwareGl = (() => {
+          try {
+            const probeCanvas = document.createElement('canvas');
+            const gl = probeCanvas.getContext('webgl2');
+            if (!gl) return true;
+            const ext = gl.getExtension('WEBGL_debug_renderer_info');
+            const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+            const gpu = String(gl.getParameter(param));
+            gl.getExtension('WEBGL_lose_context')?.loseContext();
+            return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(
+              gpu
+            );
+          } catch {
+            return true;
+          }
+        })();
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            antialias: !isSoftwareGl,
+            powerPreference: 'high-performance',
+          });
+        } catch {
+          showFallback();
+          return;
+        }
+
+        const width = container.clientWidth || 800;
+        const height = container.clientHeight || 410;
+
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(
+          isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2)
+        );
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.05;
+        renderer.shadowMap.enabled = !isSoftwareGl;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        container.appendChild(renderer.domElement);
+
+        renderer.domElement.addEventListener('webglcontextlost', (e) => {
+          e.preventDefault();
+          showFallback();
+        });
+        renderer.domElement.addEventListener('webglcontextrestored', () => {
+          container.hidden = false;
+          if (fallbackEl) fallbackEl.hidden = true;
+        });
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x030407);
+        scene.fog = new THREE.FogExp2(0x030407, 0.032);
+
+        const OVERVIEW_POS = new THREE.Vector3(0, 5.4, 9.6);
+        const OVERVIEW_TARGET = new THREE.Vector3(0, 0.7, 0);
+        const ORBIT_RADIUS = 3.95;
+
+        const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 80);
+        camera.position.copy(OVERVIEW_POS);
+
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        const envRT = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
+        scene.environment = envRT.texture;
+        pmremGenerator.dispose();
+
+        const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.95);
+        scene.add(hemiLight);
+
+        const keyLight = new THREE.DirectionalLight(0xfffbeb, 2.1);
+        keyLight.position.set(6, 11, 7);
+        if (!isSoftwareGl) {
+          keyLight.castShadow = true;
+          keyLight.shadow.mapSize.width = 1024;
+          keyLight.shadow.mapSize.height = 1024;
+          keyLight.shadow.camera.near = 1;
+          keyLight.shadow.camera.far = 28;
+          const d = 6.5;
+          keyLight.shadow.camera.left = -d;
+          keyLight.shadow.camera.right = d;
+          keyLight.shadow.camera.top = d;
+          keyLight.shadow.camera.bottom = -d;
+          keyLight.shadow.bias = -0.0005;
+          keyLight.shadow.normalBias = 0.02;
+        }
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.35);
+        rimLight.position.set(-7, 5, -7);
+        scene.add(rimLight);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.target.copy(OVERVIEW_TARGET);
+        controls.enableDamping = !isSoftwareGl;
+        controls.dampingFactor = 0.06;
+        controls.enablePan = false;
+        controls.minDistance = 4.2;
+        controls.maxDistance = 15.5;
+        controls.minPolarAngle = 0.25;
+        controls.maxPolarAngle = Math.PI / 2 - 0.08;
+        controls.update();
+
+        // Procedural Textures
+        function createProceduralTextures(maxAnisotropy) {
+          const floorCanvas = document.createElement('canvas');
+          floorCanvas.width = 1024;
+          floorCanvas.height = 1024;
+          const fCtx = floorCanvas.getContext('2d');
+          fCtx.fillStyle = '#030407';
+          fCtx.fillRect(0, 0, 1024, 1024);
+
+          const cx = 512;
+          const cy = 512;
+          const grad = fCtx.createRadialGradient(cx, cy, 40, cx, cy, 490);
+          grad.addColorStop(0, 'rgba(20, 184, 166, 0.14)');
+          grad.addColorStop(0.5, 'rgba(30, 41, 59, 0.22)');
+          grad.addColorStop(1, 'rgba(3, 4, 7, 0.0)');
+          fCtx.fillStyle = grad;
+          fCtx.fillRect(0, 0, 1024, 1024);
+
+          const radii = [95, 195, 310, 410, 485];
+          radii.forEach((r, idx) => {
+            fCtx.beginPath();
+            fCtx.arc(cx, cy, r, 0, Math.PI * 2);
+            fCtx.strokeStyle =
+              idx === 2
+                ? 'rgba(45, 212, 191, 0.34)'
+                : 'rgba(148, 163, 184, 0.18)';
+            fCtx.lineWidth = idx === 2 ? 2 : 1.25;
+            fCtx.stroke();
+          });
+
+          for (let i = 0; i < 7; i++) {
+            const angle = (i / 7) * Math.PI * 2 - Math.PI / 2;
+            fCtx.beginPath();
+            fCtx.moveTo(cx + Math.cos(angle) * 95, cy + Math.sin(angle) * 95);
+            fCtx.lineTo(
+              cx + Math.cos(angle) * 410,
+              cy + Math.sin(angle) * 410
+            );
+            fCtx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+            fCtx.lineWidth = 1.25;
+            fCtx.stroke();
+          }
+
+          for (let i = 0; i < 56; i++) {
+            const angle = (i / 56) * Math.PI * 2;
+            const inner = i % 8 === 0 ? 398 : 404;
+            fCtx.beginPath();
+            fCtx.moveTo(
+              cx + Math.cos(angle) * inner,
+              cy + Math.sin(angle) * inner
+            );
+            fCtx.lineTo(
+              cx + Math.cos(angle) * 410,
+              cy + Math.sin(angle) * 410
+            );
+            fCtx.strokeStyle = 'rgba(56, 189, 248, 0.24)';
+            fCtx.lineWidth = 1.25;
+            fCtx.stroke();
+          }
+
+          const floorGridTexture = new THREE.CanvasTexture(floorCanvas);
+          floorGridTexture.colorSpace = THREE.SRGBColorSpace;
+          floorGridTexture.anisotropy = Math.min(maxAnisotropy, 8);
+
+          const metalCanvas = document.createElement('canvas');
+          metalCanvas.width = 256;
+          metalCanvas.height = 256;
+          const mCtx = metalCanvas.getContext('2d');
+          mCtx.fillStyle = '#5a5a5a';
+          mCtx.fillRect(0, 0, 256, 256);
+          for (let y = 0; y < 256; y++) {
+            const shade =
+              75 + Math.floor(Math.sin(y * 0.7) * 16 + ((y * 37) % 28));
+            mCtx.fillStyle = `rgb(${shade},${shade},${shade})`;
+            mCtx.fillRect(0, y, 256, 1);
+          }
+
+          const brushedMetalRoughness = new THREE.CanvasTexture(metalCanvas);
+          brushedMetalRoughness.wrapS = THREE.RepeatWrapping;
+          brushedMetalRoughness.wrapT = THREE.RepeatWrapping;
+          brushedMetalRoughness.repeat.set(2, 2);
+
+          const shadowCanvas = document.createElement('canvas');
+          shadowCanvas.width = 256;
+          shadowCanvas.height = 256;
+          const sCtx = shadowCanvas.getContext('2d');
+          const sGrad = sCtx.createRadialGradient(128, 128, 14, 128, 128, 122);
+          sGrad.addColorStop(0, 'rgba(15, 23, 42, 0.34)');
+          sGrad.addColorStop(0.5, 'rgba(15, 23, 42, 0.14)');
+          sGrad.addColorStop(1, 'rgba(15, 23, 42, 0.0)');
+          sCtx.fillStyle = sGrad;
+          sCtx.fillRect(0, 0, 256, 256);
+
+          const contactShadowTexture = new THREE.CanvasTexture(shadowCanvas);
+          contactShadowTexture.colorSpace = THREE.SRGBColorSpace;
+
+          return {
+            floorGridTexture,
+            brushedMetalRoughness,
+            contactShadowTexture,
+          };
+        }
+
+        function buildCentralCore(textures) {
+          const group = new THREE.Group();
+          const satinCeramic = new THREE.MeshStandardMaterial({
+            color: 0x161b26,
+            metalness: 0.35,
+            roughness: 0.48,
+          });
+          const darkGraphite = new THREE.MeshStandardMaterial({
+            color: 0x283244,
+            metalness: 0.68,
+            roughness: 0.34,
+            roughnessMap: textures.brushedMetalRoughness,
+          });
+          const brushedSteel = new THREE.MeshPhysicalMaterial({
+            color: 0xcbd5e1,
+            metalness: 0.88,
+            roughness: 0.2,
+            anisotropy: 0.7,
+            roughnessMap: textures.brushedMetalRoughness,
+          });
+          const glassPrismMat = new THREE.MeshPhysicalMaterial({
+            color: 0x99f6e4,
+            metalness: 0.05,
+            roughness: 0.08,
+            transmission: isSoftwareGl ? 0 : 0.85,
+            transparent: true,
+            opacity: isSoftwareGl ? 0.52 : 1,
+            ior: 1.58,
+            thickness: 1.2,
+            clearcoat: 1.0,
+            depthWrite: false,
+          });
+          const kernelMat = new THREE.MeshStandardMaterial({
+            color: 0x2dd4bf,
+            emissive: 0x14b8a6,
+            emissiveIntensity: 0.9,
+            roughness: 0.2,
+            metalness: 0.25,
+          });
+
+          const shadowPlane = new THREE.Mesh(
+            new THREE.PlaneGeometry(3.4, 3.4),
+            new THREE.MeshBasicMaterial({
+              map: textures.contactShadowTexture,
+              transparent: true,
+              depthWrite: false,
+              opacity: 0.85,
+            })
+          );
+          shadowPlane.rotation.x = -Math.PI / 2;
+          shadowPlane.position.y = 0.01;
+          group.add(shadowPlane);
+
+          const plinthBottom = new THREE.Mesh(
+            new THREE.CylinderGeometry(1.18, 1.32, 0.22, 8),
+            satinCeramic
+          );
+          plinthBottom.position.y = 0.11;
+          plinthBottom.receiveShadow = true;
+          plinthBottom.castShadow = !isSoftwareGl;
+          group.add(plinthBottom);
+
+          const plinthCollar = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.92, 1.08, 0.16, 16),
+            darkGraphite
+          );
+          plinthCollar.position.y = 0.3;
+          plinthCollar.castShadow = !isSoftwareGl;
+          group.add(plinthCollar);
+
+          for (let i = 0; i < 3; i++) {
+            const angle = (i / 3) * Math.PI * 2;
+            const strut = new THREE.Mesh(
+              new THREE.BoxGeometry(0.11, 1.02, 0.18),
+              darkGraphite
+            );
+            strut.position.set(
+              Math.cos(angle) * 0.82,
+              0.84,
+              Math.sin(angle) * 0.82
+            );
+            strut.rotation.y = -angle;
+            strut.rotation.z = 0.14;
+            strut.castShadow = !isSoftwareGl;
+            group.add(strut);
+          }
+
+          const outerRing = new THREE.Mesh(
+            new THREE.TorusGeometry(1.04, 0.046, 16, 64),
+            brushedSteel
+          );
+          outerRing.position.y = 1.44;
+          outerRing.rotation.x = Math.PI / 5;
+          outerRing.castShadow = !isSoftwareGl;
+          group.add(outerRing);
+
+          const innerRing = new THREE.Mesh(
+            new THREE.TorusGeometry(0.82, 0.034, 14, 56),
+            kernelMat
+          );
+          innerRing.position.y = 1.44;
+          innerRing.rotation.y = Math.PI / 3;
+          group.add(innerRing);
+
+          const prismCore = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.58, 0),
+            glassPrismMat
+          );
+          prismCore.position.y = 1.44;
+          prismCore.renderOrder = 2;
+          group.add(prismCore);
+
+          const innerKernel = new THREE.Mesh(
+            new THREE.IcosahedronGeometry(0.3, 1),
+            kernelMat
+          );
+          innerKernel.position.y = 1.44;
+          group.add(innerKernel);
+
+          return { group, outerRing, innerRing, prismCore, innerKernel };
+        }
+
+        function createDepartmentSculpture(id, bodyMat, metalMat, accentMat) {
+          const s = new THREE.Group();
+          switch (id) {
+            case 'prod': {
+              const gearRing = new THREE.Mesh(
+                new THREE.TorusGeometry(0.32, 0.07, 10, 24),
+                metalMat
+              );
+              gearRing.rotation.x = Math.PI / 2;
+              gearRing.position.y = 0.18;
+              s.add(gearRing);
+              for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * Math.PI * 2;
+                const tooth = new THREE.Mesh(
+                  new THREE.BoxGeometry(0.11, 0.14, 0.14),
+                  metalMat
+                );
+                tooth.position.set(
+                  Math.cos(a) * 0.39,
+                  0.18,
+                  Math.sin(a) * 0.39
+                );
+                tooth.rotation.y = -a;
+                s.add(tooth);
+              }
+              const pistonL = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.08, 0.08, 0.54, 16),
+                bodyMat
+              );
+              pistonL.position.set(-0.14, 0.33, 0);
+              s.add(pistonL);
+              const pistonR = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.08, 0.08, 0.7, 16),
+                accentMat
+              );
+              pistonR.position.set(0.14, 0.41, 0);
+              s.add(pistonR);
+              break;
+            }
+            case 'supply': {
+              const crate1 = new THREE.Mesh(
+                new THREE.BoxGeometry(0.32, 0.24, 0.32),
+                bodyMat
+              );
+              crate1.position.set(-0.16, 0.14, 0.06);
+              s.add(crate1);
+              const crate2 = new THREE.Mesh(
+                new THREE.BoxGeometry(0.28, 0.36, 0.28),
+                metalMat
+              );
+              crate2.position.set(0.18, 0.2, -0.06);
+              s.add(crate2);
+              const crate3 = new THREE.Mesh(
+                new THREE.BoxGeometry(0.22, 0.18, 0.22),
+                accentMat
+              );
+              crate3.position.set(-0.14, 0.36, 0.06);
+              s.add(crate3);
+              const routeArc = new THREE.Mesh(
+                new THREE.TorusGeometry(0.36, 0.025, 10, 28, Math.PI),
+                accentMat
+              );
+              routeArc.position.y = 0.24;
+              routeArc.rotation.y = Math.PI / 6;
+              s.add(routeArc);
+              break;
+            }
+            case 'fin': {
+              [0.24, 0.42, 0.62].forEach((h, idx) => {
+                const bar = new THREE.Mesh(
+                  new THREE.BoxGeometry(0.14, h, 0.18),
+                  idx === 2 ? accentMat : idx === 1 ? metalMat : bodyMat
+                );
+                bar.position.set((idx - 1) * 0.2, h / 2 + 0.04, 0);
+                s.add(bar);
+              });
+              const apex = new THREE.Mesh(
+                new THREE.OctahedronGeometry(0.12, 0),
+                accentMat
+              );
+              apex.position.set(0.2, 0.82, 0);
+              s.add(apex);
+              break;
+            }
+            case 'sales': {
+              const pillarL = new THREE.Mesh(
+                new THREE.BoxGeometry(0.14, 0.62, 0.18),
+                bodyMat
+              );
+              pillarL.position.set(-0.2, 0.32, 0);
+              pillarL.rotation.z = -0.24;
+              s.add(pillarL);
+              const pillarR = new THREE.Mesh(
+                new THREE.BoxGeometry(0.14, 0.62, 0.18),
+                metalMat
+              );
+              pillarR.position.set(0.2, 0.32, 0);
+              pillarR.rotation.z = 0.24;
+              s.add(pillarR);
+              const keystone = new THREE.Mesh(
+                new THREE.OctahedronGeometry(0.16, 0),
+                accentMat
+              );
+              keystone.position.set(0, 0.68, 0);
+              s.add(keystone);
+              break;
+            }
+            case 'proc': {
+              const spine = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.05, 0.06, 0.72, 14),
+                metalMat
+              );
+              spine.position.y = 0.36;
+              s.add(spine);
+              [-0.14, 0.14].forEach((offset, idx) => {
+                const plate = new THREE.Mesh(
+                  new THREE.BoxGeometry(0.34, 0.08, 0.28),
+                  idx === 0 ? bodyMat : metalMat
+                );
+                plate.position.set(offset * 0.5, 0.22 + idx * 0.22, 0);
+                s.add(plate);
+              });
+              const crown = new THREE.Mesh(
+                new THREE.BoxGeometry(0.24, 0.09, 0.24),
+                accentMat
+              );
+              crown.position.y = 0.68;
+              crown.rotation.y = Math.PI / 4;
+              s.add(crown);
+              break;
+            }
+            case 'mkt': {
+              const points = [
+                new THREE.Vector2(0.06, 0.0),
+                new THREE.Vector2(0.1, 0.22),
+                new THREE.Vector2(0.26, 0.48),
+                new THREE.Vector2(0.3, 0.56),
+              ];
+              const horn = new THREE.Mesh(
+                new THREE.LatheGeometry(points, 24),
+                metalMat
+              );
+              horn.rotation.z = -Math.PI / 3;
+              horn.position.set(-0.12, 0.36, 0);
+              s.add(horn);
+              const stand = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.05, 0.09, 0.34, 12),
+                bodyMat
+              );
+              stand.position.set(-0.08, 0.17, 0);
+              s.add(stand);
+              const wave1 = new THREE.Mesh(
+                new THREE.TorusGeometry(0.2, 0.022, 10, 28),
+                accentMat
+              );
+              wave1.position.set(0.24, 0.48, 0);
+              wave1.rotation.y = Math.PI / 2;
+              s.add(wave1);
+              const wave2 = new THREE.Mesh(
+                new THREE.TorusGeometry(0.32, 0.018, 10, 28),
+                accentMat
+              );
+              wave2.position.set(0.34, 0.52, 0);
+              wave2.rotation.y = Math.PI / 2;
+              s.add(wave2);
+              break;
+            }
+            case 'hr': {
+              const coreCol = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.06, 0.1, 0.48, 16),
+                bodyMat
+              );
+              coreCol.position.y = 0.24;
+              s.add(coreCol);
+              const nodeCoords = [
+                [0, 0.66, 0],
+                [-0.24, 0.38, 0.16],
+                [0.24, 0.38, -0.16],
+              ];
+              nodeCoords.forEach(([x, y, z], idx) => {
+                const orb = new THREE.Mesh(
+                  new THREE.SphereGeometry(idx === 0 ? 0.14 : 0.11, 20, 20),
+                  idx === 0 ? accentMat : metalMat
+                );
+                orb.position.set(x, y, z);
+                s.add(orb);
+              });
+              const linkRing = new THREE.Mesh(
+                new THREE.TorusGeometry(0.28, 0.02, 10, 32),
+                accentMat
+              );
+              linkRing.position.y = 0.42;
+              linkRing.rotation.x = Math.PI / 2.4;
+              s.add(linkRing);
+              break;
+            }
+          }
+          return s;
+        }
+
+        function buildDepartmentStation(dept, index, total, radius, textures) {
+          const angle = (index / total) * Math.PI * 2 - Math.PI / 2;
+          const x = Math.cos(angle) * radius;
+          const z = Math.sin(angle) * radius;
+          const basePosition = new THREE.Vector3(x, 0, z);
+
+          const group = new THREE.Group();
+          group.position.copy(basePosition);
+          group.userData.departmentId = dept.id;
+
+          const pedestalMat = new THREE.MeshStandardMaterial({
+            color: 0x181e29,
+            metalness: 0.35,
+            roughness: 0.48,
+          });
+          const bodyMat = new THREE.MeshStandardMaterial({
+            color: 0x475569,
+            metalness: 0.55,
+            roughness: 0.42,
+            roughnessMap: textures.brushedMetalRoughness,
+          });
+          const metalMat = new THREE.MeshStandardMaterial({
+            color: 0xe2e8f0,
+            metalness: 0.85,
+            roughness: 0.2,
+            roughnessMap: textures.brushedMetalRoughness,
+          });
+          const accentMaterial = new THREE.MeshStandardMaterial({
+            color: dept.accentColorNum,
+            emissive: dept.accentColorNum,
+            emissiveIntensity: 0.38,
+            metalness: 0.28,
+            roughness: 0.26,
+          });
+
+          const shadow = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.75, 1.75),
+            new THREE.MeshBasicMaterial({
+              map: textures.contactShadowTexture,
+              transparent: true,
+              depthWrite: false,
+              opacity: 0.75,
+            })
+          );
+          shadow.rotation.x = -Math.PI / 2;
+          shadow.position.y = 0.01;
+          group.add(shadow);
+
+          const pedestal = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.62, 0.72, 0.18, 8),
+            pedestalMat
+          );
+          pedestal.position.y = 0.09;
+          pedestal.receiveShadow = true;
+          pedestal.castShadow = !isSoftwareGl;
+          group.add(pedestal);
+
+          const accentRing = new THREE.Mesh(
+            new THREE.TorusGeometry(0.6, 0.028, 10, 32),
+            accentMaterial
+          );
+          accentRing.rotation.x = Math.PI / 2;
+          accentRing.position.y = 0.19;
+          group.add(accentRing);
+
+          const sculptureGroup = createDepartmentSculpture(
+            dept.id,
+            bodyMat,
+            metalMat,
+            accentMaterial
+          );
+          sculptureGroup.position.y = 0.2;
+          sculptureGroup.traverse((child) => {
+            if (child.isMesh) {
+              child.castShadow = !isSoftwareGl;
+              child.receiveShadow = true;
+            }
+          });
+          group.add(sculptureGroup);
+
+          const hitProxy = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.78, 0.78, 1.35, 10),
+            new THREE.MeshBasicMaterial({ visible: false })
+          );
+          hitProxy.position.y = 0.68;
+          hitProxy.layers.set(1);
+          hitProxy.userData.departmentId = dept.id;
+          group.add(hitProxy);
+
+          const midPoint = new THREE.Vector3(x * 0.5, 0.26, z * 0.5);
+          const startPoint = new THREE.Vector3(
+            Math.cos(angle) * 1.18,
+            0.24,
+            Math.sin(angle) * 1.18
+          );
+          const endPoint = new THREE.Vector3(
+            Math.cos(angle) * (radius - 0.66),
+            0.16,
+            Math.sin(angle) * (radius - 0.66)
+          );
+          const curve = new THREE.CatmullRomCurve3([
+            startPoint,
+            midPoint,
+            endPoint,
+          ]);
+          const conduitGeo = new THREE.TubeGeometry(curve, 28, 0.022, 8, false);
+          const conduitMaterial = new THREE.MeshStandardMaterial({
+            color: 0x64748b,
+            emissive: dept.accentColorNum,
+            emissiveIntensity: 0.18,
+            metalness: 0.55,
+            roughness: 0.32,
+          });
+          const conduitMesh = new THREE.Mesh(conduitGeo, conduitMaterial);
+
+          return {
+            id: dept.id,
+            group,
+            sculptureGroup,
+            accentRing,
+            accentMaterial,
+            hitProxy,
+            basePosition,
+            curve,
+            conduitMesh,
+            conduitMaterial,
+          };
+        }
+
+        const maxAniso = renderer.capabilities.getMaxAnisotropy();
+        const textures = createProceduralTextures(maxAniso);
+
+        const floorMesh = new THREE.Mesh(
+          new THREE.CircleGeometry(11, 64),
+          new THREE.MeshStandardMaterial({
+            map: textures.floorGridTexture,
+            roughness: 0.92,
+            metalness: 0.04,
+          })
+        );
+        floorMesh.rotation.x = -Math.PI / 2;
+        floorMesh.position.y = -0.01;
+        floorMesh.receiveShadow = true;
+        scene.add(floorMesh);
+
+        const hubGroup = new THREE.Group();
+        scene.add(hubGroup);
+
+        const centralCore = buildCentralCore(textures);
+        hubGroup.add(centralCore.group);
+
+        const stations = DEPARTMENTS.map((dept, i) => {
+          const station = buildDepartmentStation(
+            dept,
+            i,
+            DEPARTMENTS.length,
+            ORBIT_RADIUS,
+            textures
+          );
+          hubGroup.add(station.group);
+          hubGroup.add(station.conduitMesh);
+          return station;
+        });
+
+        const packetsPerConduit = 3;
+        const packetCount = stations.length * packetsPerConduit;
+        const packetGeo = new THREE.SphereGeometry(0.052, 10, 10);
+        const packetMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const packetInstanced = new THREE.InstancedMesh(
+          packetGeo,
+          packetMat,
+          packetCount
+        );
+        packetInstanced.frustumCulled = false;
+
+        const _packetColor = new THREE.Color();
+        for (let s = 0; s < stations.length; s++) {
+          _packetColor.setHex(DEPARTMENTS[s].accentColorNum);
+          for (let p = 0; p < packetsPerConduit; p++) {
+            packetInstanced.setColorAt(s * packetsPerConduit + p, _packetColor);
+          }
+        }
+        if (packetInstanced.instanceColor) {
+          packetInstanced.instanceColor.needsUpdate = true;
+        }
+        hubGroup.add(packetInstanced);
+
+        if (!isSoftwareGl) {
+          renderer.compile(scene, camera);
+        }
+
+        const _camGoalPos = new THREE.Vector3().copy(OVERVIEW_POS);
+        const _camGoalTarget = new THREE.Vector3().copy(OVERVIEW_TARGET);
+        const _packetPos = new THREE.Vector3();
+        const _packetDummy = new THREE.Object3D();
+        let isTransitioning = false;
+
+        const computeDepartmentCameraGoal = (id) => {
+          if (!id) {
+            _camGoalPos.copy(OVERVIEW_POS);
+            _camGoalTarget.copy(OVERVIEW_TARGET);
+            isTransitioning = true;
+            return;
+          }
+          const station = stations.find((s) => s.id === id);
+          if (!station) return;
+
+          const worldPos = station.basePosition
+            .clone()
+            .applyAxisAngle(THREE.Object3D.DEFAULT_UP, hubGroup.rotation.y);
+          const radialDir = worldPos.clone().setY(0).normalize();
+          _camGoalTarget.set(worldPos.x * 0.72, 0.72, worldPos.z * 0.72);
+          _camGoalPos
+            .copy(worldPos)
+            .addScaledVector(radialDir, 3.6)
+            .add(new THREE.Vector3(0, 2.35, 0));
+          isTransitioning = true;
+        };
+
+        focusDepartmentIn3D = computeDepartmentCameraGoal;
+        resetCameraIn3D = () => {
+          setActiveDepartment(null);
+          computeDepartmentCameraGoal(null);
+        };
+
+        if (activeDepartment) {
+          computeDepartmentCameraGoal(activeDepartment);
+        }
+
+        controls.addEventListener('start', () => {
+          isTransitioning = false;
+        });
+
+        const raycaster = new THREE.Raycaster();
+        raycaster.layers.set(1);
+        const pointer = new THREE.Vector2();
+        const hitProxies = stations.map((s) => s.hitProxy);
+
+        let currentHover = null;
+        let lastHoverCheck = 0;
+        let pointerDownPos = { x: 0, y: 0 };
+
+        const updatePointerFromEvent = (e) => {
+          const rect = renderer.domElement.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        };
+
+        renderer.domElement.style.cursor = 'grab';
+        renderer.domElement.addEventListener('pointermove', (e) => {
+          const now = performance.now();
+          if (now - lastHoverCheck < 50) return;
+          lastHoverCheck = now;
+
+          updatePointerFromEvent(e);
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(hitProxies, false);
+          const hitId =
+            hits.length > 0 ? hits[0].object.userData.departmentId : null;
+
+          if (hitId !== currentHover) {
+            currentHover = hitId;
+            hoveredDepartment = hitId;
+            renderHoverPill();
+            renderer.domElement.style.cursor = hitId ? 'pointer' : 'grab';
+          }
+        });
+
+        renderer.domElement.addEventListener('pointerdown', (e) => {
+          pointerDownPos = { x: e.clientX, y: e.clientY };
+          if (!currentHover) {
+            renderer.domElement.style.cursor = 'grabbing';
+          }
+        });
+
+        renderer.domElement.addEventListener('pointerup', (e) => {
+          const dx = e.clientX - pointerDownPos.x;
+          const dy = e.clientY - pointerDownPos.y;
+          if (Math.hypot(dx, dy) < 6) {
+            updatePointerFromEvent(e);
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(hitProxies, false);
+            if (hits.length > 0) {
+              const id = hits[0].object.userData.departmentId;
+              setActiveDepartment(id);
+            }
+          }
+          renderer.domElement.style.cursor = currentHover ? 'pointer' : 'grab';
+        });
+
+        const handleResize = () => {
+          const w = container.clientWidth;
+          const h = container.clientHeight;
+          if (w === 0 || h === 0) return;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        };
+        const resizeObserver = new ResizeObserver(handleResize);
+        resizeObserver.observe(container);
+
+        const clock = new THREE.Clock();
+
+        function afterDraw(cb) {
+          const gl = renderer.getContext();
+          const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+          gl.flush();
+          const poll = () => {
+            const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+            if (state === gl.UNSIGNALED) {
+              window.setTimeout(poll, 5);
+            } else {
+              if (sync) gl.deleteSync(sync);
+              window.setTimeout(cb, 80);
+            }
+          };
+          window.setTimeout(poll, 5);
+        }
+
+        function tick() {
+          const delta = Math.min(clock.getDelta(), 0.1);
+          const elapsed = clock.getElapsedTime();
+          const selectedId = activeDepartment;
+
+          if (!prefersReducedMotion) {
+            centralCore.outerRing.rotation.z += delta * 0.32;
+            centralCore.outerRing.rotation.y += delta * 0.16;
+            centralCore.innerRing.rotation.x -= delta * 0.42;
+            centralCore.prismCore.rotation.y += delta * 0.22;
+            centralCore.innerKernel.rotation.y -= delta * 0.55;
+
+            if (!selectedId && !isSoftwareGl) {
+              hubGroup.rotation.y += delta * 0.065;
+            }
+          }
+
+          stations.forEach((station, sIdx) => {
+            const isSelected = station.id === selectedId;
+            const isHovered = station.id === currentHover;
+
+            const targetScale = isSelected ? 1.16 : isHovered ? 1.08 : 1.0;
+            const targetY = isSelected ? 0.32 : isHovered ? 0.26 : 0.2;
+            const targetEmissive = isSelected ? 0.75 : isHovered ? 0.45 : 0.18;
+            const targetConduitEmissive = isSelected ? 0.55 : 0.08;
+
+            const dampFactor = 1 - Math.exp(-8 * delta);
+            const curScale = station.sculptureGroup.scale.x;
+            station.sculptureGroup.scale.setScalar(
+              THREE.MathUtils.lerp(curScale, targetScale, dampFactor)
+            );
+            station.sculptureGroup.position.y = THREE.MathUtils.lerp(
+              station.sculptureGroup.position.y,
+              targetY,
+              dampFactor
+            );
+            station.accentMaterial.emissiveIntensity = THREE.MathUtils.lerp(
+              station.accentMaterial.emissiveIntensity,
+              targetEmissive,
+              dampFactor
+            );
+            station.conduitMaterial.emissiveIntensity = THREE.MathUtils.lerp(
+              station.conduitMaterial.emissiveIntensity,
+              targetConduitEmissive,
+              dampFactor
+            );
+
+            if (!prefersReducedMotion) {
+              station.sculptureGroup.rotation.y +=
+                delta * (isSelected ? 0.75 : 0.2);
+            }
+
+            for (let p = 0; p < packetsPerConduit; p++) {
+              const speed = isSelected ? 0.5 : 0.22;
+              const t = prefersReducedMotion
+                ? (p + 0.5) / packetsPerConduit
+                : (elapsed * speed + p / packetsPerConduit + sIdx * 0.14) % 1;
+              station.curve.getPointAt(t, _packetPos);
+              _packetDummy.position.copy(_packetPos);
+              _packetDummy.scale.setScalar(isSelected ? 1.4 : 0.9);
+              _packetDummy.updateMatrix();
+              packetInstanced.setMatrixAt(
+                sIdx * packetsPerConduit + p,
+                _packetDummy.matrix
+              );
+            }
+          });
+          packetInstanced.instanceMatrix.needsUpdate = true;
+
+          if (isTransitioning) {
+            const camDamp = 1 - Math.exp(-5.5 * delta);
+            camera.position.lerp(_camGoalPos, camDamp);
+            controls.target.lerp(_camGoalTarget, camDamp);
+
+            if (
+              camera.position.distanceTo(_camGoalPos) < 0.04 &&
+              controls.target.distanceTo(_camGoalTarget) < 0.04
+            ) {
+              camera.position.copy(_camGoalPos);
+              controls.target.copy(_camGoalTarget);
+              isTransitioning = false;
+            }
+          }
+
+          controls.update();
+          renderer.render(scene, camera);
+
+          if (isSoftwareGl) {
+            afterDraw(tick);
+          } else {
+            requestAnimationFrame(tick);
+          }
+        }
+
+        tick();
+      }
+
+      init3DScene();
+    </script>
+  </body>
+</html>
