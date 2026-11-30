@@ -40,13 +40,10 @@ export interface FaqItem {
   answer: string;
 }
 
-const WA_PHONE = '919347620856';
-const buildWhatsAppUrl = (text: string) =>
-  `https://web.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(text)}`;
+export const WHATSAPP_DEMO_URL =
+  'https://api.whatsapp.com/send/?phone=919347620856&text=Hi+People+Connect%2C+I%27d+like+to+discuss+an+AI+training+demo+for+my+team.&type=phone_number&app_absent=0';
 
-export const WHATSAPP_DEMO_URL = buildWhatsAppUrl(
-  "Hi People Connect, I'd like to book a practical AI training demo for our team.",
-);
+const buildWhatsAppUrl = (_text: string) => WHATSAPP_DEMO_URL;
 
 export const CONTACT_EMAIL = 'peopleconnect2004@gmail.com';
 
